@@ -258,6 +258,10 @@
     }
     .nav a{font-size:26px;transform:translateY(16px);transition:transform .5s var(--ease)}
     .menu-open .nav{opacity:1;pointer-events:auto}
+    /* The header's blur creates a new frame for fixed elements, which squeezed the menu into the header after scrolling.
+       Turn the blur off while the menu is open so the menu covers the whole screen. */
+    .menu-open .header{backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent;border-color:transparent;transition:none}
+    .nav{height:100vh;height:100dvh}
     .menu-open .nav a{transform:none}
     .menu-btn{z-index:2}
     .brand{z-index:2}
@@ -270,7 +274,10 @@
     .card{min-height:0}
     .form{grid-template-columns:1fr;gap:18px}
     .field.right,.field.left{grid-column:auto;grid-row:auto}
-    .footer-top{flex-direction:column;align-items:flex-start}
+    /* Mobile footer: logo, navigation and contacts centred */
+    .footer-top{flex-direction:column;align-items:center;text-align:center;gap:36px}
+    .footer-cols{justify-content:center;width:100%}
+    .footer-col a:hover{transform:none}
     .footer-cols{gap:50px}
   }
 
